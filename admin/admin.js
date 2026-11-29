@@ -8,6 +8,8 @@
   const $ = (id) => document.getElementById(id);
   let session = null;
   let products = [];
+  let categories = [];
+  let feedback = [];
   let editing = null;
   let busy = false;
   const photoUrl = (name) => name && /^[a-zA-Z0-9_-]+\.(jpg|jpeg|png|webp)$/.test(name)
@@ -72,6 +74,114 @@
     products = Array.isArray(rows) ? rows : [];
     renderProducts();
   }
+
+  // Categorias: códigos imutáveis; produtos e sugestões preservam o vínculo pelo código.
+  function categoryName(code) {
+    const found = categories.find(category => category.code === code);
+    return found ? found.name : code;
+  }
+  function renderCategoryOptions(select, preferred) {
+    const old = preferred !== undefined ? preferred : select.value;
+    select.replaceChildren();
+    categories.filter(category => category.active || category.code === old).forEach(category => {
+      const option = document.createElement('option');
+      option.value = category.code;
+      option.textContent = category.name + (category.active ? '' : ' (inativa)');
+      select.append(option);
+    });
+    if (old && categories.some(category => category.code === old)) select.value = old;
+  }
+  function categorySlug(name) {
+    return name.normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+      .toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40).replace(/-+$/g,'');
+  }
+  async function loadCategories() {
+    const rows = await http('/rest/v1/liberty_categories?select=code,name,active&order=name.asc', {}, true);
+    categories = Array.isArray(rows) ? rows : [];
+    renderCategoryOptions($('category'),editing ? editing.category : $('category').value);
+    renderCategoryOptions($('record-category'));
+    renderCategories();
+  }
+  function renderCategories() {
+    const list = $('categories-list');
+    list.replaceChildren();
+    categories.forEach(category => {
+      const row = document.createElement('article');
+      row.className = 'record-row';
+      const info = document.createElement('div');
+      const title = document.createElement('strong');
+      title.textContent = category.name;
+      const meta = document.createElement('small');
+      meta.textContent = category.code + ' · ' + (category.active ? 'Ativa' : 'Inativa');
+      info.append(title,meta);
+      const actions = document.createElement('div');
+      actions.className = 'product-actions';
+      const rename = document.createElement('button');
+      rename.type = 'button'; rename.className = 'outline'; rename.textContent = 'Renomear';
+      rename.addEventListener('click',async()=>{
+        const name = window.prompt('Novo nome da categoria:',category.name);
+        if (name === null || name.trim() === category.name) return;
+        if (name.trim().length < 2 || name.trim().length > 60) {notice('O nome deve ter de 2 a 60 caracteres.',true);return;}
+        try {
+          const result = await http('/rest/v1/liberty_categories?code=eq.'+encodeURIComponent(category.code),{
+            method:'PATCH',headers:{'Content-Type':'application/json',Prefer:'return=representation'},
+            body:JSON.stringify({name:name.trim(),updated_at:new Date().toISOString()})
+          },true);
+          if (!Array.isArray(result) || result.length !== 1) throw new Error('Não foi possível renomear a categoria.');
+          await loadCategories();notice('Categoria renomeada.');
+        } catch (e) {notice(e.message,true);}
+      });
+      const toggle = document.createElement('button');
+      toggle.type = 'button'; toggle.className = 'outline';
+      toggle.textContent = category.active ? 'Desativar' : 'Reativar';
+      toggle.addEventListener('click',async()=>{
+        if (category.active && !window.confirm('Desativar "'+category.name+'"? Produtos vinculados serão mantidos.')) return;
+        try {
+          const result = await http('/rest/v1/liberty_categories?code=eq.'+encodeURIComponent(category.code),{
+            method:'PATCH',headers:{'Content-Type':'application/json',Prefer:'return=representation'},
+            body:JSON.stringify({active:!category.active,updated_at:new Date().toISOString()})
+          },true);
+          if (!Array.isArray(result) || result.length !== 1) throw new Error('A atualização da categoria não foi confirmada.');
+          await loadCategories();notice(category.active ? 'Categoria desativada.' : 'Categoria reativada.');
+        } catch (e) {notice(e.message,true);}
+      });
+      actions.append(rename,toggle);
+      row.append(info,actions);
+      list.append(row);
+    });
+  }
+  $('manage-categories').addEventListener('click',()=>{
+    const show = $('category-manager').hidden;
+    $('category-manager').hidden = !show;
+    $('manage-categories').setAttribute('aria-expanded',String(show));
+    if (show) $('new-category-name').focus();
+  });
+  $('close-categories').addEventListener('click',()=>{
+    $('category-manager').hidden = true;
+    $('manage-categories').setAttribute('aria-expanded','false');
+  });
+  $('category-form').addEventListener('submit',async(event)=>{
+    event.preventDefault();
+    const name = $('new-category-name').value.trim();
+    const code = categorySlug(name);
+    if (name.length < 2 || name.length > 60 || !/^[a-z0-9][a-z0-9_-]{1,39}$/.test(code)) {
+      notice('Informe um nome válido de 2 a 60 caracteres.',true);return;
+    }
+    $('add-category').disabled = true;
+    try {
+      const rows = await http('/rest/v1/liberty_categories',{
+        method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=representation'},
+        body:JSON.stringify({code,name})
+      },true);
+      if(!Array.isArray(rows)||rows.length!==1) throw new Error('O cadastro da categoria não foi confirmado.');
+      $('category-form').reset();
+      await loadCategories();
+      $('category').value = code;
+      notice('Categoria adicionada. Já pode ser vinculada aos produtos e sugestões.');
+    }catch(e){notice(e.message,true);}
+    finally{$('add-category').disabled=false;}
+  });
+
   // Publicar um link Liberty permite compartilhar sem enviar diretamente ao afiliado.
   async function copyProductLink(product) {
     if (!product.published || !product.id) {
@@ -142,7 +252,7 @@
     $('cancel-edit').hidden = false;
     $('title').value = product.title || '';
     $('description').value = product.description || '';
-    $('category').value = product.category || 'casa';
+    renderCategoryOptions($('category'),product.category);
     $('platform').value = product.platform || 'Shopee';
     $('affiliate-url').value = product.affiliate_url || '';
     $('published').checked = Boolean(product.published);
@@ -159,6 +269,7 @@
     $('editor-title').textContent = 'Novo produto';
     $('cancel-edit').hidden = true;
     $('photo-current').textContent = '';
+    renderCategoryOptions($('category'),categories.find(category=>category.active)?.code || '');
   }
   async function uploadImage(file) {
     if (!file) return null;
@@ -183,13 +294,17 @@
     try {
       const url = new URL($('affiliate-url').value.trim());
       if (url.protocol !== 'https:') throw new Error('O link de afiliado precisa começar com https://.');
+      const selectedCategory = $('category').value;
+      if (!categories.some(c => c.code === selectedCategory && (c.active || (editing && editing.category === selectedCategory)))) {
+        throw new Error('Selecione uma categoria ativa.');
+      }
       const photo = $('photo').files[0];
       let imagePath = editing ? editing.image_path : null;
       if (photo) imagePath = await uploadImage(photo);
       const payload = {
         title:$('title').value.trim(),
         description:$('description').value.trim(),
-        category:$('category').value,
+        category:selectedCategory,
         platform:$('platform').value,
         affiliate_url:url.toString(),
         image_path:imagePath || null,
@@ -264,6 +379,7 @@
       storeSession(result);
       await verifyAdmin();
       $('login-password').value = '';
+      await loadCategories();
       await loadProducts();
       viewSignedIn(true);
       notice('');
@@ -281,7 +397,7 @@
   (async()=>{
     session=readSession();
     if (!session) return;
-    try {await verifyAdmin();await loadProducts();viewSignedIn(true);}
+    try {await verifyAdmin();await loadCategories();await loadProducts();viewSignedIn(true);}
     catch (_) {storeSession(null);viewSignedIn(false);}
   })();
 
@@ -310,7 +426,7 @@
   }
   function categoryField(parent,value) {
     const wrapper = element('div'), label = element('label','Categoria'), select = element('select');
-    for (const [code,name] of [['beleza','Beleza'],['casa','Casa'],['tech','Tecnologia'],['estilo','Estilo']]) {
+    for (const {code,name,active} of categories.filter(c => c.active || c.code === value)) {
       const option = element('option',name); option.value = code; select.append(option);
     }
     select.value = value;
@@ -452,11 +568,148 @@
       list.append(card);
     }
   }
+
+  // Registros novos: proposta de produto segue fila de aprovação; ideias e reclamações são internas.
+  function syncRecordKind() {
+    const product = $('record-kind').value === 'product';
+    $('record-product-fields').hidden = !product;
+    $('record-feedback-fields').hidden = product;
+    $('record-source-url').required = product;
+    $('record-category').required = product;
+    $('record-description').maxLength = product ? 1600 : 3000;
+    $('record-description').placeholder = product
+      ? 'Descreva a indicação do produto'
+      : 'Explique o problema, a ideia ou a melhoria';
+  }
+  function toggleNewRecord(open) {
+    $('new-record-form').hidden = !open;
+    $('new-record-button').setAttribute('aria-expanded', String(open));
+    if (open) {
+      syncRecordKind();
+      $('record-title').focus();
+    } else {
+      $('new-record-form').reset();
+      syncRecordKind();
+    }
+  }
+  $('new-record-button').addEventListener('click',()=>toggleNewRecord($('new-record-form').hidden));
+  $('cancel-new-record').addEventListener('click',()=>toggleNewRecord(false));
+  $('record-kind').addEventListener('change',syncRecordKind);
+  syncRecordKind();
+
+  async function loadFeedback() {
+    const rows = await http('/rest/v1/liberty_feedback?select=*&order=created_at.desc&limit=200',{},true);
+    feedback = Array.isArray(rows) ? rows : [];
+    renderFeedback();
+  }
+  function renderFeedback() {
+    const list = $('feedback-list');
+    list.replaceChildren();
+    $('feedback-empty').hidden = feedback.length > 0;
+    const kinds = {idea:'Ideia',complaint:'Reclamação',improvement:'Melhoria'};
+    const priorities = {low:'Baixa',normal:'Normal',high:'Alta'};
+    const statusNames = {open:'Aberto',in_progress:'Em andamento',resolved:'Concluído'};
+    feedback.forEach(item => {
+      const card = element('article',null,'suggestion-card');
+      const header = element('div',null,'suggestion-head');
+      const body = element('div');
+      body.append(element('h3',item.title),element('p',(kinds[item.kind]||item.kind)+' · Prioridade '+(priorities[item.priority]||item.priority)));
+      header.append(body,element('span',statusNames[item.status]||item.status,'suggestion-tag'));
+      card.append(header,element('p',item.description));
+      const controls = element('div',null,'record-status');
+      const label = element('label','Situação');
+      const select = element('select');
+      for (const [code,name] of Object.entries(statusNames)) {
+        const option = element('option',name);
+        option.value = code;
+        select.append(option);
+      }
+      select.value = item.status;
+      label.append(select);
+      controls.append(label);
+      select.addEventListener('change',async()=>{
+        select.disabled = true;
+        try {
+          const changed = await http('/rest/v1/liberty_feedback?id=eq.'+encodeURIComponent(item.id),{
+            method:'PATCH',headers:{'Content-Type':'application/json',Prefer:'return=representation'},
+            body:JSON.stringify({status:select.value,updated_at:new Date().toISOString()})
+          },true);
+          if (!Array.isArray(changed)||changed.length!==1) throw new Error('Situação não atualizada.');
+          await loadFeedback();
+          notice('Situação do registro atualizada.');
+        }catch(e){select.value=item.status;notice(e.message,true);}
+        finally{select.disabled=false;}
+      });
+      card.append(controls);
+      list.append(card);
+    });
+  }
+  $('reload-feedback').addEventListener('click',async()=>{
+    try{await loadFeedback();notice('Registros atualizados.');}
+    catch(e){notice('Falha ao carregar registros: '+e.message,true);}
+  });
+
+  $('new-record-form').addEventListener('submit',async(event)=>{
+    event.preventDefault();
+    if (reviewing) return;
+    const product = $('record-kind').value === 'product';
+    const title = $('record-title').value.trim();
+    const description = $('record-description').value.trim();
+    if (title.length < 2 || description.length < 5) {
+      notice('Informe título e descrição com pelo menos cinco caracteres.',true);return;
+    }
+    reviewing = true;
+    $('save-new-record').disabled = true;
+    try {
+      let rows;
+      if (product) {
+        const category = $('record-category').value;
+        const sourceUrl = safeUrl($('record-source-url').value.trim());
+        const rawAffiliate = $('record-affiliate-url').value.trim();
+        const affiliateUrl = rawAffiliate ? safeUrl(rawAffiliate) : null;
+        if (!categories.some(c => c.code === category && c.active)) throw Error('Selecione uma categoria ativa.');
+        if (!sourceUrl) throw Error('Informe o link original HTTPS do produto.');
+        if (rawAffiliate && !affiliateUrl) throw Error('O link de afiliado deve usar HTTPS.');
+        if (description.length > 1600) throw Error('A descrição do produto deve ter no máximo 1600 caracteres.');
+        rows = await http('/rest/v1/liberty_suggestions',{
+          method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=representation'},
+          body:JSON.stringify({
+            source_key:'manual:'+crypto.randomUUID(),
+            title,description,category,
+            platform:$('record-platform').value,
+            source_url:sourceUrl,affiliate_url:affiliateUrl,
+            reason:$('record-reason').value.trim(),
+            discovery_source:'Manual',status:'pending'
+          })
+        },true);
+      } else {
+        rows = await http('/rest/v1/liberty_feedback',{
+          method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=representation'},
+          body:JSON.stringify({
+            kind:$('record-kind').value,title,description,
+            priority:$('record-priority').value
+          })
+        },true);
+      }
+      if(!Array.isArray(rows)||rows.length!==1) throw Error('O banco não confirmou o registro.');
+      toggleNewRecord(false);
+      if(product) {
+        $('suggestion-status').value='pending';
+        await loadSuggestions();
+        notice('Sugestão enviada para avaliação da Isabelle. Não foi publicada.');
+      } else {
+        await loadFeedback();
+        notice('Registro interno salvo.');
+      }
+    }catch(e){notice(e.message||'Não foi possível salvar.',true);}
+    finally{reviewing=false;$('save-new-record').disabled=false;}
+  });
+
   $('tab-products').addEventListener('click',()=>switchTab('products'));
   $('tab-suggestions').addEventListener('click',async()=>{
     switchTab('suggestions');
-    try{await loadSuggestions();notice('')}
-    catch(e){notice('Falha ao carregar as sugestões: '+e.message,true)}
+    try{await Promise.all([loadSuggestions(),loadFeedback()]);notice('')}
+    catch(e){notice('Falha ao carregar os registros: '+e.message,true)}
   });
   $('reload-suggestions').addEventListener('click',async()=>{
     try{await loadSuggestions();notice('Sugestões atualizadas.')}

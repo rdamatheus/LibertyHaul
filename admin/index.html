@@ -52,7 +52,7 @@
           <label for="description">Descrição</label>
           <textarea id="description" name="description" rows="3" maxlength="1600" placeholder="Por que a Isabelle recomenda?"></textarea>
           <div class="two-fields">
-            <div><label for="category">Categoria</label><select id="category" name="category" required><option value="beleza">Beleza</option><option value="casa">Casa</option><option value="tech">Tecnologia</option><option value="estilo">Estilo</option></select></div>
+            <div><label for="category">Categoria</label><select id="category" name="category" required><option value="">Carregando categorias...</option></select><button id="manage-categories" class="outline inline-action" type="button" aria-controls="category-manager" aria-expanded="false">+ Gerenciar categorias</button></div>
             <div><label for="platform">Marketplace</label><select id="platform" name="platform" required><option value="Shopee">Shopee</option><option value="Mercado Livre">Mercado Livre</option><option value="Amazon">Amazon</option><option value="Outra plataforma">Outra plataforma</option></select></div>
           </div>
           <label for="affiliate-url">Link de afiliado (HTTPS)</label>
@@ -75,6 +75,15 @@
         <p id="product-empty" class="empty">Nenhum produto cadastrado ainda.</p>
       </section>
     </div>
+      <section id="category-manager" class="panel category-manager" hidden aria-labelledby="categories-title">
+        <div class="panel-heading"><h2 id="categories-title">Gerenciar categorias</h2><button id="close-categories" class="outline" type="button">Fechar</button></div>
+        <p class="hint">Use as categorias existentes em produtos e sugestões. Categorias desativadas não aparecem nos novos cadastros; os produtos vinculados permanecem preservados.</p>
+        <form id="category-form" class="quick-entry">
+          <div><label for="new-category-name">Nome da nova categoria</label><input id="new-category-name" maxlength="60" minlength="2" placeholder="Ex.: Pets" required></div>
+          <button id="add-category" type="submit">Adicionar categoria</button>
+        </form>
+        <div id="categories-list" class="record-list" aria-live="polite"></div>
+      </section>
     </div>
     <section id="suggestions-panel" hidden>
       <div class="panel">
@@ -83,8 +92,30 @@
             <h2>Sugestões da ISA</h2>
             <p class="hint">A ISA pesquisa; a Isabelle confere, edita e decide se deve publicar.</p>
           </div>
-          <button id="reload-suggestions" class="outline" type="button">Atualizar</button>
+          <div class="panel-actions"><button id="new-record-button" type="button" aria-controls="new-record-form" aria-expanded="false">+ Novo registro</button><button id="reload-suggestions" class="outline" type="button">Atualizar</button></div>
         </div>
+        <form id="new-record-form" class="record-form" hidden>
+          <div class="panel-heading"><h3>Novo registro</h3><button id="cancel-new-record" class="outline" type="button">Cancelar</button></div>
+          <label for="record-kind">Tipo de registro</label>
+          <select id="record-kind"><option value="product">Sugestão de produto</option><option value="idea">Ideia</option><option value="complaint">Reclamação</option><option value="improvement">Melhoria</option></select>
+          <label for="record-title">Título</label><input id="record-title" maxlength="180" minlength="2" required placeholder="Descreva brevemente o registro">
+          <label for="record-description">Descrição</label><textarea id="record-description" rows="3" maxlength="3000" required placeholder="Explique o que deve ser avaliado"></textarea>
+          <div id="record-product-fields">
+            <div class="two-fields">
+              <div><label for="record-category">Categoria do produto</label><select id="record-category"><option value="">Selecione</option></select></div>
+              <div><label for="record-platform">Marketplace</label><select id="record-platform"><option value="Shopee">Shopee</option><option value="Mercado Livre">Mercado Livre</option><option value="Amazon">Amazon</option><option value="Outra plataforma">Outra plataforma</option></select></div>
+            </div>
+            <label for="record-source-url">Link original do anúncio (HTTPS)</label><input id="record-source-url" type="url" maxlength="2048" placeholder="https://...">
+            <label for="record-affiliate-url">Link de afiliado (opcional)</label><input id="record-affiliate-url" type="url" maxlength="2048" placeholder="https://...">
+            <label for="record-reason">Motivo da indicação</label><textarea id="record-reason" rows="2" maxlength="700" placeholder="Por que vale analisar?"></textarea>
+            <p class="hint">A sugestão fica pendente até revisão e aprovação explícita. Nenhum produto é publicado automaticamente.</p>
+          </div>
+          <div id="record-feedback-fields" hidden>
+            <label for="record-priority">Prioridade</label><select id="record-priority"><option value="normal">Normal</option><option value="low">Baixa</option><option value="high">Alta</option></select>
+            <p class="hint">Ideias, reclamações e melhorias são internas e não aparecem no site público.</p>
+          </div>
+          <button id="save-new-record" type="submit">Salvar registro</button>
+        </form>
         <div class="suggestion-filter">
           <label for="suggestion-status">Exibir</label>
           <select id="suggestion-status"><option value="pending">Pendentes</option><option value="approved">Aprovadas</option><option value="rejected">Rejeitadas</option><option value="all">Todas</option></select>
@@ -92,6 +123,11 @@
         <div id="suggestion-list" class="suggestion-list"></div>
         <p id="suggestion-empty" class="empty">Nenhuma sugestão nesta situação.</p>
         <p class="hint">Imagens encontradas são apenas referência. Após aprovar, adicione no cadastro a foto que pode utilizar comercialmente.</p>
+        <div class="record-section">
+          <div class="panel-heading"><h3>Ideias, reclamações e melhorias</h3><button id="reload-feedback" class="outline" type="button">Atualizar registros</button></div>
+          <div id="feedback-list" class="record-list" aria-live="polite"></div>
+          <p id="feedback-empty" class="empty">Nenhum registro interno cadastrado.</p>
+        </div>
       </div>
     </section>
   </section>

@@ -28,7 +28,7 @@
 
   if (page !== 'home' && page !== 'achadinhos' && page !== 'lives' && page !== 'produto') return;
 
-  const acceptedCategories = new Set(['todos', 'beleza', 'casa', 'tech', 'estilo']);
+  let availableCategories = [];
   const categoryLabels = {
     beleza: 'Beleza & autocuidado', casa: 'Casa & praticidade',
     tech: 'Tecnologia & acessórios', estilo: 'Estilo & tendências'
@@ -60,7 +60,7 @@
 
   function buildProduct(item) {
     if (!marketplaceLink(item.affiliate_url) || item.published !== true ||
-        !item.id || !item.title || !categoryLabels[item.category]) return null;
+        !item.id || !item.title) return null;
     const detailUrl = root + 'produto/?id=' + encodeURIComponent(item.id);
     const card = make('article', null, 'product-card');
     const media = make('a', null, 'product-card__media');
@@ -75,7 +75,7 @@
       media.append(photo);
     } else media.append(make('span', '✧', 'product-card__fallback'));
     const content = make('div', null, 'product-card__body');
-    content.append(make('span', categoryLabels[item.category], 'product-card__tag'));
+    content.append(make('span', categoryLabels[item.category] || 'Achadinho', 'product-card__tag'));
     const heading = make('h3');
     const titleLink = make('a', item.title, 'product-card__title-link');
     titleLink.href = detailUrl;
@@ -166,8 +166,21 @@
     const count = document.getElementById('catalog-count');
     const title = document.getElementById('catalog-empty-title');
     const text = document.getElementById('catalog-empty-message');
-    const chips = [...document.querySelectorAll('.filter-chip')];
-    if (!grid || !empty || !form || !input) return;
+    const filterBar = document.querySelector('.filter-list');
+    if (!grid || !empty || !form || !input || !filterBar) return;
+    const filterCategories = availableCategories.length
+      ? availableCategories.filter(cat => cat.active || items.some(item=>item.category===cat.code))
+      : Object.entries(categoryLabels).map(([code,name])=>({code,name,active:true}));
+    filterBar.replaceChildren();
+    [{code:'todos',name:'Todos'},...filterCategories].forEach(cat=>{
+      const chip = make('button',cat.name,'filter-chip');
+      chip.type='button';
+      chip.dataset.category=cat.code;
+      chip.setAttribute('aria-pressed','false');
+      filterBar.append(chip);
+    });
+    const chips = [...filterBar.querySelectorAll('.filter-chip')];
+    const acceptedCategories = new Set(['todos',...filterCategories.map(cat=>cat.code)]);
     const params = new URLSearchParams(location.search);
     let category = acceptedCategories.has(params.get('categoria')) ? params.get('categoria') : 'todos';
     let term = (params.get('q') || '').trim().slice(0, 120);
@@ -233,8 +246,20 @@
     image:item.image_path && /^[a-zA-Z0-9_-]+\.(jpg|jpeg|png|webp)$/.test(item.image_path)
       ? IMG_BASE + encodeURIComponent(item.image_path) : null
   }))}));
-  contentRequest
-    .then(data => {
+  const categoriesRequest = fetch(
+    DATA_API + '/rest/v1/liberty_categories?select=code,name,active&order=name.asc',
+    {headers:{apikey:PUBLISHABLE_KEY},cache:'no-store'}
+  ).then(response=>{
+    if (!response.ok) throw new Error('Categorias indisponíveis');
+    return response.json();
+  }).catch(()=>[]);
+
+  Promise.all([contentRequest,categoriesRequest])
+    .then(([data,categories]) => {
+      if (Array.isArray(categories)) {
+        availableCategories = categories;
+        categories.forEach(cat=>{if(cat.code && cat.name) categoryLabels[cat.code]=cat.name;});
+      }
       if (page === 'home') initFeatured(Array.isArray(data.items) ? data.items : []);
       if (page === 'achadinhos') initCatalog(Array.isArray(data.items) ? data.items : []);
       if (page === 'lives') initLives(Array.isArray(data.items) ? data.items : []);

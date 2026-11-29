@@ -17,6 +17,8 @@
 | Área privada | `admin/index.html`, `admin/admin.js`, `admin/admin.css` |
 | Supabase | Projeto `croma-hub` (`xtlubocepsbqanrjabog`), schema `liberty` |
 | Produtos | `liberty.products`, view `public.liberty_products` |
+| Categorias | `liberty.categories`, view `public.liberty_categories` (códigos existentes preservados) |
+| Ideias, reclamações e melhorias | `liberty.feedback`, view `public.liberty_feedback` (somente administradores) |
 | Sugestões | `liberty.suggestions`, view `public.liberty_suggestions` |
 | Aprovação | `public.liberty_approve_suggestion` (ação humana) |
 | Imagens | Bucket `liberty-product-images` (imagens públicas, gravação autorizada) |
@@ -66,6 +68,17 @@
 - SEO básico: `robots.txt` e `sitemap.xml` com rotas públicas estáveis. As URLs de produto com parâmetro `id` não são pré-renderizadas; prévias sociais específicas e sitemap automático por produto exigem projeto futuro.
 - Métricas de visitas/cliques exigem decisão explícita sobre plataforma, consentimento e retenção antes de integração; não adicionar rastreadores automaticamente.
 - Não modificar autenticação ou configuração geral do projeto Supabase compartilhado.
+
+## Novo registro e categorias gerenciáveis — decisão aprovada em 29/11/2026
+
+- O botão **+ Novo registro**, na aba administrativa de Sugestões da ISA, permite criar **Sugestão de produto**, **Ideia**, **Reclamação** ou **Melhoria**.
+- Sugestões de produto são inseridas como `pending` na tabela já existente `liberty.suggestions` (origem `Manual`), exigem título, descrição, categoria ativa, marketplace e URL original HTTPS. Link de afiliado é opcional até a aprovação da Isabelle; o cadastro manual **não publica** produtos nem altera links existentes.
+- Ideias, reclamações e melhorias são registros internos em `liberty.feedback`, com título, descrição, prioridade, status (`open`, `in_progress`, `resolved`) e autoria; não são exibidos ao público e não passam pelo fluxo de publicação de produtos.
+- Uma tabela mínima `liberty.categories` preserva os códigos `beleza`, `casa`, `tech`, `estilo`. Os campos `products.category` e `suggestions.category` passaram a ter chaves estrangeiras para `categories.code`, em lugar das antigas listas fixas de quatro valores.
+- `+ Gerenciar categorias` no cadastro de produtos permite criar, renomear, desativar e reativar. **Código imutável** serve como vínculo; nenhuma opção de exclusão foi exposta. Categorias inativas deixam de estar disponíveis para novos cadastros, mas produtos vinculados continuam preservados. Categorias ativas aparecem nos filtros da vitrine.
+- A regra de segurança `RLS` permite escrita apenas a administradores Liberty, autenticados no Supabase; visitantes só podem ler nomes/códigos de categorias (não registros internos). Views `security_invoker=true`; nenhuma alteração de outros projetos.
+- Migração: `liberty_categories_and_internal_feedback_20261129`. No banco, a gravação administrativa foi testada em transação revertida para categoria, sugestão e registro interno; em seguida verificada ausência de dados de teste.
+- Permanecem pendentes validação visual em dispositivo real, deploy GitHub Pages e teste com conta autorizada no painel.
 
 ## Referências históricas
 
