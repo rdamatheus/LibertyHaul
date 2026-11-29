@@ -18,8 +18,9 @@ A Liberty Haul reúne achadinhos indicados pela Isabelle e direciona visitantes 
 ## Arquitetura atual
 
 - Site em HTML/CSS/JS hospedado no GitHub Pages; vitrine `/achadinhos/`, detalhes compartilháveis `/produto/?id=<uuid>`, área `/isabelle/`, `/lives/` e transparência.
-- `/admin/`: login Supabase, cadastro e publicação de produtos e aba **Sugestões da ISA**.
+- `/admin/`: login Supabase, cadastro e publicação de produtos, **+ Novo registro** (sugestões, ideias, reclamações e melhorias) e gestão de categorias, com aprovação de produtos sempre humana.
 - Supabase compartilhado no projeto `croma-hub`, com dados exclusivos no schema `liberty`, RLS e acesso protegido.
+- Categorias ficam em `liberty.categories` e são utilizadas nos campos existentes do produto e da sugestão; registros internos ficam em `liberty.feedback` com leitura apenas administrativa.
 - A aprovação/publicação de itens sugeridos é sempre humana. A ISA pesquisa e prepara sugestões; revisa o site e propõe melhorias sem implantá-las automaticamente.
 - `/lives/` utiliza os produtos publicados sinalizados pelo campo `live_featured` no mesmo catálogo; `data/content.json` permanece apenas como referência histórica.
 
