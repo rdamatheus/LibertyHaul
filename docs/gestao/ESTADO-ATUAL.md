@@ -45,8 +45,8 @@
 - Migração `liberty_categories_and_internal_feedback_20261129` aplicada e inspecionada: categorias `liberty.categories` (4 códigos originais preservados), vínculos de produtos e sugestões por FK sem órfãos; `liberty.feedback` para ideias/reclamações/melhorias internas. Ambas as views públicas usam `security_invoker=true`, com RLS no schema e sem leitura anônima de feedback.
 - Foram confirmados **10 produtos**, **4 categorias**, **0 sugestões** e **0 registros internos** nesta verificação; não criar conteúdo fictício em produção.
 - Teste SQL da escrita administrativa em transação revertida: inserção de categoria, proposta pendente e ideia; atualização de situação e desativação de categoria. Verificação posterior encontrou 0 itens temporários e 10 produtos preservados.
-- Branch `feat/isa-registros-categorias-20261129` implementa o botão **+ Novo registro**, fluxo manual de propostas, lista de registros internos, gestão de categorias no formulário, categorias dinâmicas em produtos, sugestões e filtros públicos.
-- Passaram testes de sintaxe e simulações da página pública para nova categoria (incluindo links internos), além das simulações de chamadas de criação no painel. Teste navegador com credenciais reais continua pendente.
+- [PR #9](https://github.com/rdamatheus/LibertyHaul/pull/9) integrada à `main` (commit `855c384`): botão **+ Novo registro**, fluxo manual de propostas, lista de registros internos, gestão de categorias no formulário, categorias dinâmicas em produtos, sugestões e filtros públicos. Arquivos relidos na `main` com checagem de sintaxe.
+- Passaram testes de sintaxe e simulações da página pública para nova categoria (incluindo links internos), além das simulações de chamadas de criação no painel. Domínio público não acessível pelas ferramentas de verificação; teste navegador com credenciais reais continua pendente.
 
 ## Evidência do Supabase em 08/11/2026
 
