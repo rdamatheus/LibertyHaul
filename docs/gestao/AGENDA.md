@@ -19,8 +19,8 @@
 | ISA-010 | Alta | Revisão de títulos, categorias e descrições | **Dados corrigidos; fotos pendentes** | Catálogo Liberty | 11 títulos padronizados, 10 descrições preenchidas, 9 categorias corrigidas no Supabase em 14/11; obter 4 imagens autorizadas e validar características dos anúncios com Isabelle. |
 | ISA-011 | Média | SEO básico do site | **PR #7 integrada; validar em produção** | Tecnologia Liberty | Publicar e verificar `robots.txt` e `sitemap.xml`; revisar indexação; não prometer prévia individual de produto sem pré-renderização. |
 
-| ISA-012 | Alta | Novo registro: produtos, ideias, reclamações e melhorias | **Banco e código preparados; validar domínio** | Tecnologia Liberty / Isabelle | Testar criação de sugestão pendente e de registro interno no painel autenticado; conferir aprovações e situação, sem publicar automaticamente. |
-| ISA-013 | Alta | Cadastro e vínculo de categorias | **Banco e código preparados; validar domínio** | Tecnologia Liberty / Isabelle | Testar categoria nova, filtros da vitrine, editar/renomear/desativar categoria e preservação dos produtos vinculados no navegador móvel. |
+| ISA-012 | Alta | Novo registro: produtos, ideias, reclamações e melhorias | **PR #9 integrada; validar no navegador** | Tecnologia Liberty / Isabelle | Testar criação de sugestão pendente e de registro interno no painel autenticado; conferir aprovações e situação, sem publicar automaticamente. |
+| ISA-013 | Alta | Cadastro e vínculo de categorias | **PR #9 integrada; validar no navegador** | Tecnologia Liberty / Isabelle | Testar categoria nova, filtros da vitrine, editar/renomear/desativar categoria e preservação dos produtos vinculados no navegador móvel. |
 
 ## Backlog que NÃO é autorização de implementação
 
