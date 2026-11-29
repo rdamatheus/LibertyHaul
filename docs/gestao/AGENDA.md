@@ -1,6 +1,6 @@
 # Agenda — Liberty Haul
 
-**Conferida em:** 14/11/2026 (BRT). Os estados refletem evidências consultadas nessa data; não são sincronização em tempo real.
+**Conferida em:** 29/11/2026 (BRT). Estados refletem leitura atual; não são sincronização em tempo real.
 
 ## Quadro operacional
 
@@ -18,6 +18,9 @@
 | ISA-005 | Média | Exibir produtos de lives pelo cadastro existente | **PR #7 integrada; validar em produção** | Tecnologia Liberty / Isabelle | A página /lives/ consulta produtos publicados marcados com `live_featured`; validar no domínio e fazer teste real com produto que efetivamente apareceu em live, sem marcar itens fictícios. |
 | ISA-010 | Alta | Revisão de títulos, categorias e descrições | **Dados corrigidos; fotos pendentes** | Catálogo Liberty | 11 títulos padronizados, 10 descrições preenchidas, 9 categorias corrigidas no Supabase em 14/11; obter 4 imagens autorizadas e validar características dos anúncios com Isabelle. |
 | ISA-011 | Média | SEO básico do site | **PR #7 integrada; validar em produção** | Tecnologia Liberty | Publicar e verificar `robots.txt` e `sitemap.xml`; revisar indexação; não prometer prévia individual de produto sem pré-renderização. |
+
+| ISA-012 | Alta | Novo registro: produtos, ideias, reclamações e melhorias | **Banco e código preparados; validar domínio** | Tecnologia Liberty / Isabelle | Testar criação de sugestão pendente e de registro interno no painel autenticado; conferir aprovações e situação, sem publicar automaticamente. |
+| ISA-013 | Alta | Cadastro e vínculo de categorias | **Banco e código preparados; validar domínio** | Tecnologia Liberty / Isabelle | Testar categoria nova, filtros da vitrine, editar/renomear/desativar categoria e preservação dos produtos vinculados no navegador móvel. |
 
 ## Backlog que NÃO é autorização de implementação
 
