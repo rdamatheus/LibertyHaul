@@ -8,8 +8,8 @@
 - `/admin/` com login Supabase, CRUD de produtos e imagem; usuário confirmou acesso e cadastro.
 - `/achadinhos/` consulta `liberty.products` e mostra somente produtos publicados.
 - Aba **Sugestões da ISA** implantada; `liberty.suggestions` isolada com RLS e leitura restrita. A função de aprovação cria produto e registra aprovação numa mesma transação.
-- Automação diária `ISA — Curadoria Liberty` e semanal `ISA — Revisão do site` habilitadas, sem permissão de publicação autônoma.
-- `/lives/` ainda utiliza o arquivo estático `data/content.json`; não afirmar sincronização automática de lives.
+- Automação diária `ISA — Curadoria Liberty` recriada e ativa em 29/11/2026 (próxima execução 30/11, aproximadamente 10h de Brasília). A antiga revisão semanal específica da Liberty **não foi encontrada** entre as automações acessíveis; não assumir que está executando.
+- `/lives/` usa o catálogo existente, filtrando `published=true` e `live_featured=true` (confirmado no código); nenhum produto foi marcado como live nesta verificação.
 
 ## Código incorporado em 13/11/2026 (ISA-008)
 
@@ -47,6 +47,15 @@
 - Teste SQL da escrita administrativa em transação revertida: inserção de categoria, proposta pendente e ideia; atualização de situação e desativação de categoria. Verificação posterior encontrou 0 itens temporários e 10 produtos preservados.
 - [PR #9](https://github.com/rdamatheus/LibertyHaul/pull/9) integrada à `main` (commit `855c384`): botão **+ Novo registro**, fluxo manual de propostas, lista de registros internos, gestão de categorias no formulário, categorias dinâmicas em produtos, sugestões e filtros públicos. Arquivos relidos na `main` com checagem de sintaxe.
 - Passaram testes de sintaxe e simulações da página pública para nova categoria (incluindo links internos), além das simulações de chamadas de criação no painel. Domínio público não acessível pelas ferramentas de verificação; teste navegador com credenciais reais continua pendente.
+
+## Verificação e rodada inicial de curadoria — 29/11/2026
+
+- Banco consultado após a execução: **10 produtos publicados**, **3 destaques ativos**, **4 categorias existentes**, 10 URLs de afiliado HTTPS, 10 caminhos de imagem registrados, 10 vínculos de categoria válidos.
+- **3 sugestões reais foram inseridas e relidas** em `liberty.suggestions` com `status=pending` e `affiliate_url=NULL`: suporte de notebook (`MLB28372564`), luminária Discove (`MLB73026170`) e kit de organizadores Amobox (`MLB51114768`). URL original HTTPS registrada para cada uma a partir de resultados indexados do Mercado Livre; o acesso automatizado direto às páginas retornou 403, portanto é necessária conferência humana dos anúncios e dos links afiliados.
+- Automação `ISA — Curadoria Liberty` confirmada ativa, execução diária por volta das 10h (Brasília), próximo acionamento 30/11. Instrução limita a cinco sugestões novas por rodada, verifica fontes/deduplicação, exige categorias existentes e não publica produtos.
+- Foi realizado teste SQL de inserção e aprovação da sugestão com credencial simulada de administrador em transação revertida; após o teste foram confirmados 0 produtos ou sugestões temporárias remanescentes. O fluxo real no navegador autenticado segue pendente.
+- Conferência de código no GitHub confirmou rota `/produto/`, botão `Comprar`, links internos nos cards, filtro e Home dinâmicos; o domínio `https://libertyhaul.com.br` não pôde ser aberto via ferramentas (falhas de acesso/DNS no ambiente de teste). Isso não comprova falha externa do site.
+- Não foi localizada tarefa específica ativa para a revisão semanal da Liberty; a agenda ISA-004 continua aberta.
 
 ## Evidência do Supabase em 08/11/2026
 
