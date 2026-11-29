@@ -568,11 +568,148 @@
       list.append(card);
     }
   }
+
+  // Registros novos: proposta de produto segue fila de aprovação; ideias e reclamações são internas.
+  function syncRecordKind() {
+    const product = $('record-kind').value === 'product';
+    $('record-product-fields').hidden = !product;
+    $('record-feedback-fields').hidden = product;
+    $('record-source-url').required = product;
+    $('record-category').required = product;
+    $('record-description').maxLength = product ? 1600 : 3000;
+    $('record-description').placeholder = product
+      ? 'Descreva a indicação do produto'
+      : 'Explique o problema, a ideia ou a melhoria';
+  }
+  function toggleNewRecord(open) {
+    $('new-record-form').hidden = !open;
+    $('new-record-button').setAttribute('aria-expanded', String(open));
+    if (open) {
+      syncRecordKind();
+      $('record-title').focus();
+    } else {
+      $('new-record-form').reset();
+      syncRecordKind();
+    }
+  }
+  $('new-record-button').addEventListener('click',()=>toggleNewRecord($('new-record-form').hidden));
+  $('cancel-new-record').addEventListener('click',()=>toggleNewRecord(false));
+  $('record-kind').addEventListener('change',syncRecordKind);
+  syncRecordKind();
+
+  async function loadFeedback() {
+    const rows = await http('/rest/v1/liberty_feedback?select=*&order=created_at.desc&limit=200',{},true);
+    feedback = Array.isArray(rows) ? rows : [];
+    renderFeedback();
+  }
+  function renderFeedback() {
+    const list = $('feedback-list');
+    list.replaceChildren();
+    $('feedback-empty').hidden = feedback.length > 0;
+    const kinds = {idea:'Ideia',complaint:'Reclamação',improvement:'Melhoria'};
+    const priorities = {low:'Baixa',normal:'Normal',high:'Alta'};
+    const statusNames = {open:'Aberto',in_progress:'Em andamento',resolved:'Concluído'};
+    feedback.forEach(item => {
+      const card = element('article',null,'suggestion-card');
+      const header = element('div',null,'suggestion-head');
+      const body = element('div');
+      body.append(element('h3',item.title),element('p',(kinds[item.kind]||item.kind)+' · Prioridade '+(priorities[item.priority]||item.priority)));
+      header.append(body,element('span',statusNames[item.status]||item.status,'suggestion-tag'));
+      card.append(header,element('p',item.description));
+      const controls = element('div',null,'record-status');
+      const label = element('label','Situação');
+      const select = element('select');
+      for (const [code,name] of Object.entries(statusNames)) {
+        const option = element('option',name);
+        option.value = code;
+        select.append(option);
+      }
+      select.value = item.status;
+      label.append(select);
+      controls.append(label);
+      select.addEventListener('change',async()=>{
+        select.disabled = true;
+        try {
+          const changed = await http('/rest/v1/liberty_feedback?id=eq.'+encodeURIComponent(item.id),{
+            method:'PATCH',headers:{'Content-Type':'application/json',Prefer:'return=representation'},
+            body:JSON.stringify({status:select.value,updated_at:new Date().toISOString()})
+          },true);
+          if (!Array.isArray(changed)||changed.length!==1) throw new Error('Situação não atualizada.');
+          await loadFeedback();
+          notice('Situação do registro atualizada.');
+        }catch(e){select.value=item.status;notice(e.message,true);}
+        finally{select.disabled=false;}
+      });
+      card.append(controls);
+      list.append(card);
+    });
+  }
+  $('reload-feedback').addEventListener('click',async()=>{
+    try{await loadFeedback();notice('Registros atualizados.');}
+    catch(e){notice('Falha ao carregar registros: '+e.message,true);}
+  });
+
+  $('new-record-form').addEventListener('submit',async(event)=>{
+    event.preventDefault();
+    if (reviewing) return;
+    const product = $('record-kind').value === 'product';
+    const title = $('record-title').value.trim();
+    const description = $('record-description').value.trim();
+    if (title.length < 2 || description.length < 5) {
+      notice('Informe título e descrição com pelo menos cinco caracteres.',true);return;
+    }
+    reviewing = true;
+    $('save-new-record').disabled = true;
+    try {
+      let rows;
+      if (product) {
+        const category = $('record-category').value;
+        const sourceUrl = safeUrl($('record-source-url').value.trim());
+        const rawAffiliate = $('record-affiliate-url').value.trim();
+        const affiliateUrl = rawAffiliate ? safeUrl(rawAffiliate) : null;
+        if (!categories.some(c => c.code === category && c.active)) throw Error('Selecione uma categoria ativa.');
+        if (!sourceUrl) throw Error('Informe o link original HTTPS do produto.');
+        if (rawAffiliate && !affiliateUrl) throw Error('O link de afiliado deve usar HTTPS.');
+        if (description.length > 1600) throw Error('A descrição do produto deve ter no máximo 1600 caracteres.');
+        rows = await http('/rest/v1/liberty_suggestions',{
+          method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=representation'},
+          body:JSON.stringify({
+            source_key:'manual:'+crypto.randomUUID(),
+            title,description,category,
+            platform:$('record-platform').value,
+            source_url:sourceUrl,affiliate_url:affiliateUrl,
+            reason:$('record-reason').value.trim(),
+            discovery_source:'Manual',status:'pending'
+          })
+        },true);
+      } else {
+        rows = await http('/rest/v1/liberty_feedback',{
+          method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=representation'},
+          body:JSON.stringify({
+            kind:$('record-kind').value,title,description,
+            priority:$('record-priority').value
+          })
+        },true);
+      }
+      if(!Array.isArray(rows)||rows.length!==1) throw Error('O banco não confirmou o registro.');
+      toggleNewRecord(false);
+      if(product) {
+        $('suggestion-status').value='pending';
+        await loadSuggestions();
+        notice('Sugestão enviada para avaliação da Isabelle. Não foi publicada.');
+      } else {
+        await loadFeedback();
+        notice('Registro interno salvo.');
+      }
+    }catch(e){notice(e.message||'Não foi possível salvar.',true);}
+    finally{reviewing=false;$('save-new-record').disabled=false;}
+  });
+
   $('tab-products').addEventListener('click',()=>switchTab('products'));
   $('tab-suggestions').addEventListener('click',async()=>{
     switchTab('suggestions');
-    try{await loadSuggestions();notice('')}
-    catch(e){notice('Falha ao carregar as sugestões: '+e.message,true)}
+    try{await Promise.all([loadSuggestions(),loadFeedback()]);notice('')}
+    catch(e){notice('Falha ao carregar os registros: '+e.message,true)}
   });
   $('reload-suggestions').addEventListener('click',async()=>{
     try{await loadSuggestions();notice('Sugestões atualizadas.')}
