@@ -1,6 +1,6 @@
 # Agenda — Liberty Haul
 
-**Conferida em:** 29/11/2026 (BRT), após execução inicial da curadoria. Estados refletem evidências verificadas; não são sincronização em tempo real.
+**Conferida em:** 01/12/2026 (BRT), tarefa ISA-003. Estados refletem evidências verificadas; não são sincronização em tempo real.
 
 ## Quadro operacional
 
@@ -8,7 +8,7 @@
 |---|---|---|---|---|---|
 | ISA-001 | Alta | Painel de produtos e vitrine | **Concluído** | Administração Liberty | Usuário confirmou uso; consulta Supabase verificou 2 produtos publicados. Reabrir apenas com erro comprovado. |
 | ISA-002 | Alta | Revisão de sugestões pela Isabelle | **Aguardando teste real de aprovação no navegador** | Isabelle | Teste SQL de aprovação com rollback passou em 29/11; há 3 sugestões reais pendentes. No `/admin/` conferir anúncios, criar link afiliado na própria conta e aprovar um item verdadeiro; rejeição/edição também exigem teste no navegador. |
-| ISA-003 | Alta | Curadoria e cadastro de propostas | **Curadoria diária ativa e primeira execução confirmada** | Agente ISA — Curadoria Liberty | Automação específica `ISA — Curadoria Liberty` criada e ativa em 29/11, próxima execução 30/11 por volta das 10h (Brasília). Foram gravadas e conferidas 3 sugestões `pending` com URL de origem; acompanhar próximas rodadas, deduplicação e aprovação humana. |
+| ISA-003 | Alta | Curadoria e cadastro de propostas | **Rodada de 01/12 validada: 2 novas, 5 pendentes** | Agente ISA — Curadoria Liberty | Conferir anúncios e links próprios com Isabelle; continuar deduplicação e curadoria. Shopee sem fonte original suficiente nesta rodada. |
 | ISA-004 | Média | Auditoria periódica do site | **Sem automação ativa identificada nesta verificação** | Agente ISA — Revisão do site | Não foi localizada tarefa específica de auditoria Liberty na lista disponível em 29/11; avaliar reativação em escopo separado, preservando análise sem merge/deploy automáticos. |
 
 | ISA-008 | Alta | Páginas individuais e links Liberty compartilháveis | **Aguardando validação pública** | Tecnologia Liberty | Conferir PR/deploy e testar no domínio produto publicado, ID inválido, rascunho, botão afiliado e cópia no painel; sem mudar Supabase ou DNS. |
