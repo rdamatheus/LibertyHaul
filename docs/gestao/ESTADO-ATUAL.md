@@ -1,6 +1,6 @@
 # Estado atual — Liberty Haul
 
-**Última verificação:** 29/11/2026, Brasil. Retrato obtido de GitHub e Supabase; deploy público exige validação separada.
+**Última verificação:** 01/12/2026 (ISA-003), Brasil. Retrato obtido de GitHub e Supabase; deploy público exige validação separada.
 
 ## Implantado
 
@@ -56,6 +56,10 @@
 - Foi realizado teste SQL de inserção e aprovação da sugestão com credencial simulada de administrador em transação revertida; após o teste foram confirmados 0 produtos ou sugestões temporárias remanescentes. O fluxo real no navegador autenticado segue pendente.
 - Conferência de código no GitHub confirmou rota `/produto/`, botão `Comprar`, links internos nos cards, filtro e Home dinâmicos; o domínio `https://libertyhaul.com.br` não pôde ser aberto via ferramentas (falhas de acesso/DNS no ambiente de teste). Isso não comprova falha externa do site.
 - Não foi localizada tarefa específica ativa para a revisão semanal da Liberty; a agenda ISA-004 continua aberta.
+
+## Curadoria de 01/12/2026
+
+- 01/12/2026 — ISA-003: 2 novas sugestões pendentes verificadas por releitura SQL (MLBU3849577044, MLB2065631159), total 5 pendentes, 10 produtos publicados e 4 categorias ativas. Fontes: páginas específicas indexadas do Mercado Livre; Shopee sem fonte original suficiente. Links afiliados nulos; nenhuma publicação. Um registro anterior permanece com conteúdo de melhoria em vez de produto; preservado para revisão humana. URLs de origem dos produtos existentes estão nulas, limitando deduplicação por URL.
 
 ## Evidência do Supabase em 08/11/2026
 
