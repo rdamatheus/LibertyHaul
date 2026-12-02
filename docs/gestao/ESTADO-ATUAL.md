@@ -1,6 +1,6 @@
 # Estado atual — Liberty Haul
 
-**Última verificação:** 01/12/2026 (ISA-003), Brasil. Retrato obtido de GitHub e Supabase; deploy público exige validação separada.
+**Última verificação:** 02/12/2026 (ISA-003), Brasil. Retrato obtido de GitHub e Supabase; deploy público exige validação separada.
 
 ## Implantado
 
@@ -60,6 +60,10 @@
 ## Curadoria de 01/12/2026
 
 - 01/12/2026 — ISA-003: 2 novas sugestões pendentes verificadas por releitura SQL (MLBU3849577044, MLB2065631159), total 5 pendentes, 10 produtos publicados e 4 categorias ativas. Fontes: páginas específicas indexadas do Mercado Livre; Shopee sem fonte original suficiente. Links afiliados nulos; nenhuma publicação. Um registro anterior permanece com conteúdo de melhoria em vez de produto; preservado para revisão humana. URLs de origem dos produtos existentes estão nulas, limitando deduplicação por URL.
+
+## Curadoria de 02/12/2026
+
+- 02/12/2026 — ISA-003: duas sugestões novas confirmadas por releitura SQL (MLB1849627377, MLB4126457320), ambas pending e sem link afiliado; total 7 pendentes, 10 publicados, 4 categorias ativas. Anúncios específicos indexados do Mercado Livre consultados nesta data; sem confirmação de disponibilidade atual. Shopee sem fonte específica suficiente. Alternativas semelhantes e anúncios pausados descartados. URLs originais dos produtos existentes ausentes; deduplicação também por identidade. Nenhum produto alterado.
 
 ## Evidência do Supabase em 08/11/2026
 
