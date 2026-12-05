@@ -1,6 +1,6 @@
 # Estado atual — Liberty Haul
 
-**Última verificação:** 02/12/2026 (ISA-003), Brasil. Retrato obtido de GitHub e Supabase; deploy público exige validação separada.
+**Última verificação:** 05/12/2026 (ISA-003), Brasil. Retrato obtido de GitHub e Supabase; deploy público exige validação separada.
 
 ## Implantado
 
@@ -64,6 +64,10 @@
 ## Curadoria de 02/12/2026
 
 - 02/12/2026 — ISA-003: duas sugestões novas confirmadas por releitura SQL (MLB1849627377, MLB4126457320), ambas pending e sem link afiliado; total 7 pendentes, 10 publicados, 4 categorias ativas. Anúncios específicos indexados do Mercado Livre consultados nesta data; sem confirmação de disponibilidade atual. Shopee sem fonte específica suficiente. Alternativas semelhantes e anúncios pausados descartados. URLs originais dos produtos existentes ausentes; deduplicação também por identidade. Nenhum produto alterado.
+
+## Curadoria de 05/12/2026
+
+- 05/12/2026 — ISA-003: 1 nova sugestão (MLB65575349, óculos Village Heaven VH20083-C2) inserida e relida no Supabase, UUID 7d4e0bba-251e-48fe-897e-8d90dba34bdf; status pending, affiliate_url NULL; 8 pendentes, 10 publicados, 4 categorias ativas. Fonte específica indexada do Mercado Livre consultada nesta data; disponibilidade não confirmada. Nenhum anúncio Shopee suficientemente verificado. Deduplicação por identidade e chave; URLs originais dos produtos existentes ausentes. Nenhum produto alterado.
 
 ## Evidência do Supabase em 08/11/2026
 
