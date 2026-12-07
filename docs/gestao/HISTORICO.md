@@ -31,6 +31,8 @@ Registro cronológico de entregas verificadas e pendências, sem apagar o passad
 
 | 05/12/2026 | ISA-003: nova sugestão | 05/12/2026 — ISA-003: 1 nova sugestão (MLB65575349, óculos Village Heaven VH20083-C2) inserida e relida no Supabase, UUID 7d4e0bba-251e-48fe-897e-8d90dba34bdf; status pending, affiliate_url NULL; 8 pendentes, 10 publicados, 4 categorias ativas. Fonte específica indexada do Mercado Livre consultada nesta data; disponibilidade não confirmada. Nenhum anúncio Shopee suficientemente verificado. Deduplicação por identidade e chave; URLs originais dos produtos existentes ausentes. Nenhum produto alterado. | Revisão humana no painel. |
 
+| 07/12/2026 | ISA-003: nova sugestão | 07/12/2026 — ISA-003: 1 nova sugestão confirmada por consulta independente (MLB41208878, kit Real Techniques Everyday Essentials, UUID 680866a4-9c2b-4bf2-be07-342fd45b2014), pending, affiliate_url NULL; 9 pendentes, 10 publicados, 4 categorias ativas. Fonte específica indexada do Mercado Livre consultada nesta data; disponibilidade e autenticidade não confirmadas. Alternativa de kit semelhante descartada; Shopee sem fonte específica verificável. URLs originais dos produtos existentes ausentes; deduplicação por identidade e chave. Nenhum produto alterado. | Revisão humana no painel. |
+
 ## Modelo de registro novo
 
 `AAAA-MM-DD · ISA-XXX · evento · ação confirmada · fonte/link · validação · risco/pendência · próximo passo`.
