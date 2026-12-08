@@ -33,6 +33,8 @@ Registro cronológico de entregas verificadas e pendências, sem apagar o passad
 
 | 07/12/2026 | ISA-003: nova sugestão | 07/12/2026 — ISA-003: 1 nova sugestão confirmada por consulta independente (MLB41208878, kit Real Techniques Everyday Essentials, UUID 680866a4-9c2b-4bf2-be07-342fd45b2014), pending, affiliate_url NULL; 9 pendentes, 10 publicados, 4 categorias ativas. Fonte específica indexada do Mercado Livre consultada nesta data; disponibilidade e autenticidade não confirmadas. Alternativa de kit semelhante descartada; Shopee sem fonte específica verificável. URLs originais dos produtos existentes ausentes; deduplicação por identidade e chave. Nenhum produto alterado. | Revisão humana no painel. |
 
+| 08/12/2026 | ISA-003: nova sugestão | 08/12/2026 — ISA-003: 1 nova sugestão confirmada por consulta independente (MLB37638746, porta-joias compacto azul, UUID 0be7d060-47ca-4e17-84e1-a94cbf134e9d), pending, affiliate_url NULL; 10 pendentes, 10 publicados, 4 categorias ativas. Fonte específica indexada do Mercado Livre consultada nesta data; disponibilidade não confirmada. Alternativas semelhantes descartadas; pesquisa Shopee sem fonte específica verificável. URLs originais dos produtos existentes ausentes; deduplicação também por identidade. Nenhum produto alterado. | Revisão humana no painel. |
+
 ## Modelo de registro novo
 
 `AAAA-MM-DD · ISA-XXX · evento · ação confirmada · fonte/link · validação · risco/pendência · próximo passo`.
