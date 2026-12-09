@@ -40,3 +40,7 @@ Registro cronológico de entregas verificadas e pendências, sem apagar o passad
 `AAAA-MM-DD · ISA-XXX · evento · ação confirmada · fonte/link · validação · risco/pendência · próximo passo`.
 
 Apenas fatos novos justificam entrada. Histórico nunca deve dizer que houve publicação, teste, cadastro ou gravação se não houve verificação.
+
+## Curadoria de 09/12/2026
+
+- 09/12/2026 — ISA-003: 1 nova sugestão confirmada por consulta independente (MLB1870118113, toalha turbante Natural Banho Luxo, UUID 0195244e-b33f-433f-bb44-bec5e9774658), pending, affiliate_url NULL; 11 pendentes, 10 publicados, 4 categorias ativas. Fonte específica indexada do Mercado Livre consultada nesta data; disponibilidade atual não confirmada. Alternativas semelhantes e anúncio pausado descartados; Shopee sem fonte específica suficiente. URLs originais dos produtos existentes ausentes; deduplicação também por identidade. Nenhum produto alterado.
