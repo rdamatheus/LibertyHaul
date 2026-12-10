@@ -1,6 +1,6 @@
 # Estado atual — Liberty Haul
 
-**Última verificação:** 09/12/2026 (ISA-003), Brasil. Retrato obtido de GitHub e Supabase; deploy público exige validação separada.
+**Última verificação:** 10/12/2026 (ISA-003), Brasil. Retrato obtido de GitHub e Supabase; deploy público exige validação separada.
 
 ## Implantado
 
@@ -80,6 +80,10 @@
 ## Curadoria de 09/12/2026
 
 - 09/12/2026 — ISA-003: 1 nova sugestão confirmada por consulta independente (MLB1870118113, toalha turbante Natural Banho Luxo, UUID 0195244e-b33f-433f-bb44-bec5e9774658), pending, affiliate_url NULL; 11 pendentes, 10 publicados, 4 categorias ativas. Fonte específica indexada do Mercado Livre consultada nesta data; disponibilidade atual não confirmada. Alternativas semelhantes e anúncio pausado descartados; Shopee sem fonte específica suficiente. URLs originais dos produtos existentes ausentes; deduplicação também por identidade. Nenhum produto alterado.
+
+## Curadoria de 10/12/2026
+
+- 10/12/2026 — ISA-003: 1 nova sugestão confirmada por consulta independente (MLB24654009, balança digital de bagagem ImportWay IWBBD-001, UUID bfa3e8eb-64fe-40ef-bfc1-68569ea30d72), pending, affiliate_url NULL; 12 pendentes, 10 publicados, 4 categorias ativas. Fonte específica indexada do Mercado Livre consultada nesta data; disponibilidade não confirmada. Alternativas semelhantes não cadastradas; pesquisa Shopee sem fonte específica suficiente. URLs originais dos produtos existentes ausentes; deduplicação também por identidade. Nenhum produto alterado.
 
 ## Evidência do Supabase em 08/11/2026
 
