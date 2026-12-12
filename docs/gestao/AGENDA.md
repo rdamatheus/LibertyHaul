@@ -1,14 +1,14 @@
 # Agenda — Liberty Haul
 
-**Conferida em:** 10/12/2026 (BRT), tarefa ISA-003. Estados refletem evidências verificadas; não são sincronização em tempo real.
+**Conferida em:** 12/12/2026 (BRT), tarefa ISA-003. Estados refletem evidências verificadas; não são sincronização em tempo real.
 
 ## Quadro operacional
 
 | ID | Prioridade | Atividade | Situação | Responsável | Próxima ação e critério de conclusão |
 |---|---|---|---|---|---|
 | ISA-001 | Alta | Painel de produtos e vitrine | **Concluído** | Administração Liberty | Usuário confirmou uso; consulta Supabase verificou 2 produtos publicados. Reabrir apenas com erro comprovado. |
-| ISA-002 | Alta | Revisão de sugestões pela Isabelle | **Aguardando teste real de aprovação no navegador** | Isabelle | Teste SQL de aprovação com rollback passou em 29/11; há 12 sugestões pendentes. No `/admin/` conferir anúncios, criar link afiliado na própria conta e aprovar um item verdadeiro; rejeição/edição também exigem teste no navegador. |
-| ISA-003 | Alta | Curadoria e cadastro de propostas | **Rodada de 10/12 validada: 1 nova, 12 pendentes** | Agente ISA — Curadoria Liberty | Isabelle confere anúncios e links próprios; continuar deduplicação. Shopee sem fonte específica suficiente. |
+| ISA-002 | Alta | Revisão de sugestões pela Isabelle | **Aguardando teste real de aprovação no navegador** | Isabelle | Teste SQL de aprovação com rollback passou em 29/11; há 13 sugestões pendentes. No `/admin/` conferir anúncios, criar link afiliado na própria conta e aprovar um item verdadeiro; rejeição/edição também exigem teste no navegador. |
+| ISA-003 | Alta | Curadoria e cadastro de propostas | **Rodada de 12/12 validada: 1 nova, 13 pendentes** | Agente ISA — Curadoria Liberty | Isabelle confere anúncios e links próprios; continuar deduplicação. Shopee sem fonte específica suficiente. |
 | ISA-004 | Média | Auditoria periódica do site | **Sem automação ativa identificada nesta verificação** | Agente ISA — Revisão do site | Não foi localizada tarefa específica de auditoria Liberty na lista disponível em 29/11; avaliar reativação em escopo separado, preservando análise sem merge/deploy automáticos. |
 
 | ISA-008 | Alta | Páginas individuais e links Liberty compartilháveis | **Aguardando validação pública** | Tecnologia Liberty | Conferir PR/deploy e testar no domínio produto publicado, ID inválido, rascunho, botão afiliado e cópia no painel; sem mudar Supabase ou DNS. |
