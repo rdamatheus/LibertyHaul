@@ -1,6 +1,6 @@
 # Estado atual — Liberty Haul
 
-**Última verificação:** 10/12/2026 (ISA-003), Brasil. Retrato obtido de GitHub e Supabase; deploy público exige validação separada.
+**Última verificação:** 12/12/2026 (ISA-003), Brasil. Retrato obtido de GitHub e Supabase; deploy público exige validação separada.
 
 ## Implantado
 
@@ -118,3 +118,7 @@ Projeto Supabase: `croma-hub`, ID `xtlubocepsbqanrjabog`; somente schema `libert
 - Documentos da Fase 1 continuam no repositório apenas por rastreabilidade; seu estado operacional tornou-se obsoleto.
 
 Para ações pendentes: [AGENDA.md](AGENDA.md). Para decisões: [MANUAL.md](MANUAL.md).
+
+## Curadoria de 12/12/2026
+
+- 12/12/2026 — ISA-003: 1 nova sugestão confirmada por consulta independente (MLBU5166314206, mini seladora portátil Emerix 2 em 1, UUID 4849874d-b0c6-4b90-9333-e103792d2fe3), pending, affiliate_url NULL; 13 pendentes, 10 publicados, 4 categorias ativas. Fonte específica indexada do Mercado Livre consultada nesta data; disponibilidade não confirmada. Alternativas semelhantes não cadastradas; pesquisa Shopee sem fonte específica suficiente. URLs originais dos produtos existentes ausentes e produtos sem campo source_key na leitura; deduplicação também por identidade. Nenhum produto alterado.
