@@ -52,3 +52,7 @@ Apenas fatos novos justificam entrada. Histórico nunca deve dizer que houve pub
 ## Curadoria de 12/12/2026
 
 - 12/12/2026 — ISA-003: 1 nova sugestão confirmada por consulta independente (MLBU5166314206, mini seladora portátil Emerix 2 em 1, UUID 4849874d-b0c6-4b90-9333-e103792d2fe3), pending, affiliate_url NULL; 13 pendentes, 10 publicados, 4 categorias ativas. Fonte específica indexada do Mercado Livre consultada nesta data; disponibilidade não confirmada. Alternativas semelhantes não cadastradas; pesquisa Shopee sem fonte específica suficiente. URLs originais dos produtos existentes ausentes e produtos sem campo source_key na leitura; deduplicação também por identidade. Nenhum produto alterado.
+
+## Curadoria de 13/12/2026
+
+- 13/12/2026 — ISA-003: 1 nova sugestão confirmada por consulta independente (MLBU3636240841, mini ventilador portátil dobrável Western MVT006, UUID 0f5d10b6-aa7c-4831-a406-178c4aae35a0), pending, affiliate_url NULL; 14 pendentes, 10 publicados, 4 categorias ativas. Fonte específica indexada do Mercado Livre consultada nesta data; disponibilidade não confirmada. Alternativas semelhantes descartadas; pesquisa Shopee sem fonte específica suficiente. Produtos sem URLs originais preenchidas e sem source_key na leitura; deduplicação também por identidade. Nenhum produto alterado.
