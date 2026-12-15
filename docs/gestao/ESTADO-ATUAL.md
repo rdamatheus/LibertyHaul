@@ -1,6 +1,6 @@
 # Estado atual — Liberty Haul
 
-**Última verificação:** 13/12/2026 (ISA-003), Brasil. Retrato obtido de GitHub e Supabase; deploy público exige validação separada.
+**Última verificação:** 15/12/2026 (ISA-003), Brasil. Retrato obtido de GitHub e Supabase; deploy público exige validação separada.
 
 ## Implantado
 
@@ -126,3 +126,7 @@ Para ações pendentes: [AGENDA.md](AGENDA.md). Para decisões: [MANUAL.md](MANU
 ## Curadoria de 13/12/2026
 
 - 13/12/2026 — ISA-003: 1 nova sugestão confirmada por consulta independente (MLBU3636240841, mini ventilador portátil dobrável Western MVT006, UUID 0f5d10b6-aa7c-4831-a406-178c4aae35a0), pending, affiliate_url NULL; 14 pendentes, 10 publicados, 4 categorias ativas. Fonte específica indexada do Mercado Livre consultada nesta data; disponibilidade não confirmada. Alternativas semelhantes descartadas; pesquisa Shopee sem fonte específica suficiente. Produtos sem URLs originais preenchidas e sem source_key na leitura; deduplicação também por identidade. Nenhum produto alterado.
+
+## Curadoria de 15/12/2026
+
+- 15/12/2026 — ISA-003: 1 nova sugestão confirmada por consulta independente (MLBU4263286417, removedor de bolinhas Philips GC026/80, UUID 8d095671-4200-4838-a19f-e88c836b7cb6), pending, affiliate_url NULL; 15 pendentes, 10 publicados e 4 categorias ativas. Fonte específica indexada do Mercado Livre consultada nesta data; disponibilidade e autenticidade não confirmadas. Pesquisa Shopee sem fonte específica suficiente. Produtos sem URLs originais preenchidas e sem source_key na leitura; deduplicação também por identidade. Nenhum produto alterado.
