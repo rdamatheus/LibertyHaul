@@ -1,6 +1,6 @@
 # Estado atual — Liberty Haul
 
-**Última verificação:** 15/12/2026 (ISA-003), Brasil. Retrato obtido de GitHub e Supabase; deploy público exige validação separada.
+**Última verificação:** 16/12/2026 (ISA-003), Brasil. Retrato obtido de GitHub e Supabase; deploy público exige validação separada.
 
 ## Implantado
 
@@ -130,3 +130,7 @@ Para ações pendentes: [AGENDA.md](AGENDA.md). Para decisões: [MANUAL.md](MANU
 ## Curadoria de 15/12/2026
 
 - 15/12/2026 — ISA-003: 1 nova sugestão confirmada por consulta independente (MLBU4263286417, removedor de bolinhas Philips GC026/80, UUID 8d095671-4200-4838-a19f-e88c836b7cb6), pending, affiliate_url NULL; 15 pendentes, 10 publicados e 4 categorias ativas. Fonte específica indexada do Mercado Livre consultada nesta data; disponibilidade e autenticidade não confirmadas. Pesquisa Shopee sem fonte específica suficiente. Produtos sem URLs originais preenchidas e sem source_key na leitura; deduplicação também por identidade. Nenhum produto alterado.
+
+## Curadoria de 16/12/2026
+
+- 16/12/2026 — ISA-003: 1 nova sugestão confirmada por consulta independente (MLBU3852168797, cinto feminino Swisz CINT19, UUID f2470e76-f778-4012-846c-76eca90a3c2f), pending, affiliate_url NULL; 16 pendentes, 0 aprovadas, 10 publicados e 4 categorias ativas. Fonte específica indexada do Mercado Livre consultada nesta data; divergência de composição entre ficha e descrição registrada para revisão humana; disponibilidade não confirmada. Alternativa semelhante descartada; pesquisa Shopee sem fonte específica suficiente. Produtos sem URLs originais preenchidas e sem source_key; deduplicação também por identidade. Nenhum produto alterado.
