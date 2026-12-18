@@ -1,6 +1,6 @@
 # Estado atual — Liberty Haul
 
-**Última verificação:** 16/12/2026 (ISA-003), Brasil. Retrato obtido de GitHub e Supabase; deploy público exige validação separada.
+**Última verificação:** 18/12/2026 (ISA-003), Brasil. Retrato obtido de GitHub e Supabase; deploy público exige validação separada.
 
 ## Implantado
 
@@ -134,3 +134,8 @@ Para ações pendentes: [AGENDA.md](AGENDA.md). Para decisões: [MANUAL.md](MANU
 ## Curadoria de 16/12/2026
 
 - 16/12/2026 — ISA-003: 1 nova sugestão confirmada por consulta independente (MLBU3852168797, cinto feminino Swisz CINT19, UUID f2470e76-f778-4012-846c-76eca90a3c2f), pending, affiliate_url NULL; 16 pendentes, 0 aprovadas, 10 publicados e 4 categorias ativas. Fonte específica indexada do Mercado Livre consultada nesta data; divergência de composição entre ficha e descrição registrada para revisão humana; disponibilidade não confirmada. Alternativa semelhante descartada; pesquisa Shopee sem fonte específica suficiente. Produtos sem URLs originais preenchidas e sem source_key; deduplicação também por identidade. Nenhum produto alterado.
+
+
+## Curadoria de 18/12/2026
+
+- 18/12/2026 — ISA-003: 1 nova sugestão confirmada por consulta independente (MLB59866058, espelho portátil de maquiagem Flash LED Touch, UUID 26c3a1ff-47a1-43bb-ac93-d13ffca76834), pending, affiliate_url NULL; 17 pendentes, 0 aprovadas, 10 publicados e 4 categorias ativas. Fonte específica indexada do Mercado Livre consultada nesta data; abertura direta indisponível, disponibilidade não confirmada. Candidato de 17/12 revalidado; alternativas semelhantes não cadastradas. Pesquisa web Shopee sem fonte específica suficiente. Produtos sem URLs originais preenchidas e sem source_key; deduplicação também por identidade. Nenhum produto alterado.
