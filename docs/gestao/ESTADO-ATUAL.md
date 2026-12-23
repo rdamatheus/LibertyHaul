@@ -1,6 +1,6 @@
 # Estado atual — Liberty Haul
 
-**Última verificação:** 22/12/2026 (ISA-003), Brasil. Retrato obtido de GitHub e Supabase; deploy público exige validação separada.
+**Última verificação:** 23/12/2026 (ISA-003), Brasil. Retrato obtido de GitHub e Supabase; deploy público exige validação separada.
 
 ## Implantado
 
@@ -143,3 +143,7 @@ Para ações pendentes: [AGENDA.md](AGENDA.md). Para decisões: [MANUAL.md](MANU
 ## Curadoria de 22/12/2026
 
 - 22/12/2026 — ISA-003: 2 novas sugestões confirmadas por consulta independente: Luuk Young Q6E (MLB34152966, UUID 3229c030-45f3-4272-963f-0d81cce127d3) e bolsa de praia Amelina (MLBU4934471372, UUID 235609c1-e49b-4d0d-a3a8-a27a55070b12). Ambas pending, affiliate_url NULL; 19 pendentes, 10 publicados, 4 categorias ativas. Fontes específicas indexadas do Mercado Livre consultadas nesta data; disponibilidade não confirmada. Pesquisa web Shopee sem fonte específica suficiente. Produtos sem URLs originais preenchidas e sem source_key; comparação também por identidade. Nenhum produto alterado.
+
+## Curadoria de 23/12/2026
+
+- 23/12/2026 — ISA-003: 1 nova sugestão confirmada por consulta independente (MLB5048351704, kit organizador de mala Depbag 7 peças, UUID b74070f9-103f-4bc6-ad8b-b2374a51630b), pending, affiliate_url NULL; 20 pendentes, 10 publicados, 4 categorias ativas. Fonte específica indexada do Mercado Livre; disponibilidade não confirmada. Pesquisa web Shopee sem resultados específicos. Produtos sem URLs originais preenchidas e sem source_key; comparação também por identidade. Alternativas de nécessaire semelhantes à existente não cadastradas. Nenhum produto alterado.
