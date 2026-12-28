@@ -1,6 +1,6 @@
 # Estado atual — Liberty Haul
 
-**Última verificação:** 23/12/2026 (ISA-003), Brasil. Retrato obtido de GitHub e Supabase; deploy público exige validação separada.
+**Última verificação:** 28/12/2026 (ISA-003), Brasil. Retrato obtido de GitHub e Supabase; deploy público exige validação separada.
 
 ## Implantado
 
@@ -147,3 +147,11 @@ Para ações pendentes: [AGENDA.md](AGENDA.md). Para decisões: [MANUAL.md](MANU
 ## Curadoria de 23/12/2026
 
 - 23/12/2026 — ISA-003: 1 nova sugestão confirmada por consulta independente (MLB5048351704, kit organizador de mala Depbag 7 peças, UUID b74070f9-103f-4bc6-ad8b-b2374a51630b), pending, affiliate_url NULL; 20 pendentes, 10 publicados, 4 categorias ativas. Fonte específica indexada do Mercado Livre; disponibilidade não confirmada. Pesquisa web Shopee sem resultados específicos. Produtos sem URLs originais preenchidas e sem source_key; comparação também por identidade. Alternativas de nécessaire semelhantes à existente não cadastradas. Nenhum produto alterado.
+
+
+## Curadoria de 28/12/2026 — ISA-003
+
+- Consulta restrita a `liberty.categories`, `liberty.products` e `liberty.suggestions`: 10 produtos, 4 categorias ativas, 21 sugestões pendentes e 0 aprovadas após a rodada.
+- 1 nova sugestão inserida e confirmada por leitura independente: bolsa organizadora de sapatos para mala e viagem, anúncio Mercado Livre `MLBU4324399967`, UUID `fc014ca0-0703-4a68-a036-a6177933a858`; categoria `casa`, `status=pending`, `affiliate_url=NULL`, `discovery_source=ISA Curadoria Liberty`, `source_key=isa:mercadolivre:MLBU4324399967`.
+- Anúncio consultado em 28/12/2026: poliéster, três compartimentos, fechamento por zíper, compartimento telado e dimensões declaradas de 31 × 23 × 15 cm. Disponibilidade não foi tratada como garantia. Shopee retornou resultados de organizadores, mas sem URL original específica verificável para cadastro.
+- Deduplicação: nenhum registro com identidade equivalente, URL ou chave correspondente encontrado nas tabelas consultadas. Produtos existentes continuam sem `source_url` preenchida; comparação por identidade permanece necessária. Nenhum produto publicado ou alterado.
