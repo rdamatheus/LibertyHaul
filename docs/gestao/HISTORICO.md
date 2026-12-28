@@ -77,3 +77,8 @@ Apenas fatos novos justificam entrada. Histórico nunca deve dizer que houve pub
 ## Curadoria de 23/12/2026
 
 - 23/12/2026 — ISA-003: 1 nova sugestão confirmada por consulta independente (MLB5048351704, kit organizador de mala Depbag 7 peças, UUID b74070f9-103f-4bc6-ad8b-b2374a51630b), pending, affiliate_url NULL; 20 pendentes, 10 publicados, 4 categorias ativas. Fonte específica indexada do Mercado Livre; disponibilidade não confirmada. Pesquisa web Shopee sem resultados específicos. Produtos sem URLs originais preenchidas e sem source_key; comparação também por identidade. Alternativas de nécessaire semelhantes à existente não cadastradas. Nenhum produto alterado.
+
+
+## Curadoria de 28/12/2026
+
+- 28/12/2026 — ISA-003: 1 nova sugestão inserida e confirmada por consulta independente em `liberty.suggestions`: bolsa organizadora de sapatos para mala e viagem (Mercado Livre `MLBU4324399967`, UUID `fc014ca0-0703-4a68-a036-a6177933a858`), categoria `casa`, `pending`, `affiliate_url=NULL`, origem `ISA Curadoria Liberty`, chave `isa:mercadolivre:MLBU4324399967`. Anúncio específico consultado nesta data informa poliéster, três compartimentos, zíper, compartimento telado e dimensões 31 × 23 × 15 cm. Total após inserção: 21 pendentes, 0 aprovadas, 10 produtos e 4 categorias ativas. Pesquisa Shopee retornou candidatos, mas não forneceu URL original específica verificável; nenhum item Shopee cadastrado. Produtos existentes sem `source_url` preenchida; deduplicação complementada por identidade. Nenhum produto publicado ou alterado.
