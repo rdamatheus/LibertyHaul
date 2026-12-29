@@ -82,3 +82,8 @@ Apenas fatos novos justificam entrada. Histórico nunca deve dizer que houve pub
 ## Curadoria de 28/12/2026
 
 - 28/12/2026 — ISA-003: 1 nova sugestão inserida e confirmada por consulta independente em `liberty.suggestions`: bolsa organizadora de sapatos para mala e viagem (Mercado Livre `MLBU4324399967`, UUID `fc014ca0-0703-4a68-a036-a6177933a858`), categoria `casa`, `pending`, `affiliate_url=NULL`, origem `ISA Curadoria Liberty`, chave `isa:mercadolivre:MLBU4324399967`. Anúncio específico consultado nesta data informa poliéster, três compartimentos, zíper, compartimento telado e dimensões 31 × 23 × 15 cm. Total após inserção: 21 pendentes, 0 aprovadas, 10 produtos e 4 categorias ativas. Pesquisa Shopee retornou candidatos, mas não forneceu URL original específica verificável; nenhum item Shopee cadastrado. Produtos existentes sem `source_url` preenchida; deduplicação complementada por identidade. Nenhum produto publicado ou alterado.
+
+
+## Curadoria de 29/12/2026
+
+- 29/12/2026 — ISA-003: 1 nova sugestão inserida e confirmada por leitura independente em `liberty.suggestions`: estojo organizador Ugreen 50147 para cabos e acessórios (Mercado Livre `MLB38393090`, UUID `c5917fc0-a6c0-4bf0-8dbc-04e655355b0d`), categoria `tech`, `pending`, `affiliate_url=NULL`, origem `ISA Curadoria Liberty`, chave `isa:mercadolivre:MLB38393090`. Anúncio específico indexado informa duas camadas, 12 compartimentos, bolsos de malha e material em poliéster; abertura direta indisponível e disponibilidade não confirmada. Consulta posterior confirmou 22 pendentes, 0 aprovadas, 10 produtos e 4 categorias ativas. Busca Shopee sem anúncio específico verificável. Deduplicação por URL, identidade e chave sem correspondência. Nenhum produto publicado ou alterado.
