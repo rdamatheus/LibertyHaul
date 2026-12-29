@@ -1,6 +1,6 @@
 # Estado atual — Liberty Haul
 
-**Última verificação:** 28/12/2026 (ISA-003), Brasil. Retrato obtido de GitHub e Supabase; deploy público exige validação separada.
+**Última verificação:** 29/12/2026 (ISA-003), Brasil. Retrato obtido de GitHub e Supabase; deploy público exige validação separada.
 
 ## Implantado
 
@@ -155,3 +155,11 @@ Para ações pendentes: [AGENDA.md](AGENDA.md). Para decisões: [MANUAL.md](MANU
 - 1 nova sugestão inserida e confirmada por leitura independente: bolsa organizadora de sapatos para mala e viagem, anúncio Mercado Livre `MLBU4324399967`, UUID `fc014ca0-0703-4a68-a036-a6177933a858`; categoria `casa`, `status=pending`, `affiliate_url=NULL`, `discovery_source=ISA Curadoria Liberty`, `source_key=isa:mercadolivre:MLBU4324399967`.
 - Anúncio consultado em 28/12/2026: poliéster, três compartimentos, fechamento por zíper, compartimento telado e dimensões declaradas de 31 × 23 × 15 cm. Disponibilidade não foi tratada como garantia. Shopee retornou resultados de organizadores, mas sem URL original específica verificável para cadastro.
 - Deduplicação: nenhum registro com identidade equivalente, URL ou chave correspondente encontrado nas tabelas consultadas. Produtos existentes continuam sem `source_url` preenchida; comparação por identidade permanece necessária. Nenhum produto publicado ou alterado.
+
+
+## Curadoria de 29/12/2026 — ISA-003
+
+- Consulta restrita a `liberty.categories`, `liberty.products` e `liberty.suggestions`: 10 produtos, 4 categorias ativas, 22 sugestões pendentes e 0 aprovadas após a rodada.
+- 1 nova sugestão inserida e confirmada por leitura independente: estojo organizador Ugreen 50147 para cabos e acessórios (Mercado Livre `MLB38393090`, UUID `c5917fc0-a6c0-4bf0-8dbc-04e655355b0d`); categoria `tech`, `status=pending`, `affiliate_url=NULL`, `discovery_source=ISA Curadoria Liberty`, `source_key=isa:mercadolivre:MLB38393090`.
+- Anúncio específico indexado consultado em 29/12/2026: duas camadas, 12 compartimentos, bolsos de malha e material em poliéster; descrição menciona cabos, fones, cartões e pequenos acessórios. Abertura direta da página não foi acessível pela ferramenta; disponibilidade atual não confirmada.
+- Pesquisa Shopee por organizador de cabos e Ugreen não retornou anúncios específicos. Deduplicação por URL, identidade e chave: nenhum correspondente encontrado nas tabelas consultadas. Produtos existentes continuam sem `source_url` preenchida. Nenhum produto publicado ou alterado.
